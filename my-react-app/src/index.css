@@ -1,111 +1,97 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+.card {
+    border: 5px solid rgb(255, 255, 255);
+    border-radius: 10px;
+    box-shadow: 0.3em 0.3em .8em hsla(231, 74%, 80%, 0.608);
+    padding: 1em;
+    margin: 1em;
+    text-align: center;
+    max-width: 15em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.card-container {
+    display: flex;
+    flex-flow: row wrap;   
 }
 
-body {
-  margin: 0;
+.card .card-image {
+    max-width: 90%;
+    height: auto;
+    border-radius: 50%;
+    border: .3em solid hsl(44, 73%, 51%);
+    margin-bottom: 1em;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.card .card-title {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    color:hsl(44, 73%, 51%)
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.card .card-desc,
+.card .card-status {
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 1em;
+    color:hsla(44, 96%, 35%, 0.445)
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.card .card-status.true {
+    color:hsla(118, 95%, 32%, 0.679);
+
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.card .card-status.false {
+    color:hsla(2, 100%, 50%, 0.679);
+
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.list-category {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: hsl(207, 81%, 21%);
+    text-align: center;
+    border: .1em solid rgb(189, 128, 7);
+    border-radius: 3%;
+    margin: 0;
+    padding: .2em;
+    background-color: rgba(199, 136, 11, 0.229);
+}
+
+.list-items li{
+    list-style-type:circle;
+    color: hsl(207, 81%, 21%);
+    padding-bottom: .2em;
+    margin: 0;
+}
+
+.list-items li:hover {
+    cursor:pointer;
+    color: hsla(207, 81%, 21%, 0.606);
+}
+
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+
+.color-display {
+    min-height: 10em;
+    margin: 1em;
+    display: flex;
+    align-items: center;
+    padding: 1em;
+    border-radius: 10%;
+    font-size: 1.2em;
+    border: .2em solid hsla(0, 8%, 61%, 0.585);
+}
+
+.color-picker-container input[type="color"] {
+    margin: .5em;
+    border-radius: 20%;
 }
